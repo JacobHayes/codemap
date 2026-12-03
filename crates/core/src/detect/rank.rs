@@ -84,8 +84,7 @@ fn members_of(finding: &Finding) -> BTreeSet<&str> {
     finding
         .labels
         .get(MEMBERS_LABEL)
-        .map(|members| members.split('\n').collect())
-        .unwrap_or_default()
+        .map_or_default(|members| members.split('\n').collect())
 }
 
 /// The group findings an acknowledgement by group names: the group with its id, or when none has
@@ -218,7 +217,7 @@ fn area_of<'a>(subject: &str, shared: &[(&'a Finding, f64)]) -> (Area, Vec<&'a F
         .copied()
         .max_by(|a, b| a.mass_lines.total_cmp(&b.mass_lines));
     let mass_lines = lead.map_or(0.0, |f| f.mass_lines);
-    let reason = lead.map(|f| f.reason.clone()).unwrap_or_default();
+    let reason = lead.map_or_default(|f| f.reason.clone());
     let massed = lead.map_or_else(Vec::new, |lead| agreeing_findings(lead, &counted));
     let agreeing: BTreeSet<&str> = massed.iter().map(|f| f.detector.as_str()).collect();
     let confidence = counted.iter().map(|f| f.confidence).fold(0.0, f64::max);

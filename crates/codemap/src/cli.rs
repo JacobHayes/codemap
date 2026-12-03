@@ -96,7 +96,6 @@ enum Command {
 pub(crate) type Failure = Box<dyn std::error::Error>;
 
 /// Parses the command line and runs it.
-#[must_use]
 pub fn run() -> ExitCode {
     match dispatch(Cli::parse().command) {
         Ok(()) => ExitCode::SUCCESS,

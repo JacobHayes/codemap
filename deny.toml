@@ -1,6 +1,12 @@
 # RustSec advisories against every crate in Cargo.lock; CI runs `cargo deny check advisories`.
-# No ignores: an advisory is fixed by upgrading or removing the crate.
+# An advisory is fixed by upgrading or removing the crate. An ignore is only for an advisory no
+# upgrade can clear, names the crate that forces it, and goes when that crate drops it.
 [advisories]
+ignore = [
+  # chrono is unmaintained, with no replacement release. `duckdb` requires `arrow`, and arrow's
+  # array, cast and arith crates require chrono; codemap does not use it directly.
+  { id = "RUSTSEC-2026-0543", reason = "chrono is required by arrow, which duckdb requires" },
+]
 
 [licenses]
 allow = ["Apache-2.0", "MIT", "BSD-3-Clause", "BSD-2-Clause", "ISC", "Unicode-3.0", "Zlib", "MPL-2.0"]
