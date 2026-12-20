@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { expect, test } from 'vitest';
 import { AXES, DEFAULT_STATE, parseState, serializeState, type UrlState } from './urlState';
 
@@ -26,8 +26,8 @@ test('the stock view is the bare address', () => {
   expect(parseState('')).toEqual(DEFAULT_STATE);
 });
 
-test('a state survives the round trip through the address', () => {
-  fc.assert(
+test('a state survives the round trip through the address', async () => {
+  await fc.assert(
     fc.property(stateArb, (state) => {
       expect(parseState(serializeState(state))).toEqual(state);
     }),
