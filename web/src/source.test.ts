@@ -2,8 +2,8 @@ import * as fc from 'fast-check';
 import { expect, test } from 'vitest';
 import { around, formatLines, parseLines } from './source';
 
-test('a range survives the round trip through the address', () => {
-  fc.assert(
+test('a range survives the round trip through the address', async () => {
+  await fc.assert(
     fc.property(
       fc.integer({ min: 1, max: 100000 }),
       fc.option(fc.integer({ min: 1, max: 100000 }), { nil: null }),

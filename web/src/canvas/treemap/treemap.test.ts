@@ -150,8 +150,8 @@ describe('layout', () => {
     ['wide', false],
     ['deep', true],
   ] as const) {
-    it(`keeps ${name} trees inside their parents, disjoint, with labels that fit`, () => {
-      fc.assert(
+    it(`keeps ${name} trees inside their parents, disjoint, with labels that fit`, async () => {
+      await fc.assert(
         fc.property(specOf(60, deep), (spec) => {
           const s = layout(tree(spec), W, H);
           checkGeometry(s);
@@ -163,8 +163,8 @@ describe('layout', () => {
     });
   }
 
-  it('gives a flat tree tile areas proportional to size, within the gutters', () => {
-    fc.assert(
+  it('gives a flat tree tile areas proportional to size, within the gutters', async () => {
+    await fc.assert(
       fc.property(
         fc.array(fc.integer({ min: 1, max: 1000 }), { minLength: 1, maxLength: 40 }),
         (sizes) => {
@@ -244,8 +244,8 @@ describe('layout labels and chains', () => {
 });
 
 describe('keyboard neighbours', () => {
-  it('moves to a sibling in the direction asked, and stays among siblings', () => {
-    fc.assert(
+  it('moves to a sibling in the direction asked, and stays among siblings', async () => {
+    await fc.assert(
       fc.property(specOf(40, false), (spec) => {
         const s = layout(tree(spec), W, H);
         for (let from = 1; from < s.count; from++) {
@@ -286,8 +286,8 @@ function recorder() {
 }
 
 describe('paint and pick', () => {
-  it('fills one rect per tile inside the canvas and picks the tile under a point', () => {
-    fc.assert(
+  it('fills one rect per tile inside the canvas and picks the tile under a point', async () => {
+    await fc.assert(
       fc.property(specOf(80, false), fc.constantFrom(1, 2), (spec, scale) => {
         const s = layout(tree(spec), 400, 300);
         const { fills, ctx } = recorder();
