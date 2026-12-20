@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { expect, test } from 'vitest';
 import { AXES, DEFAULT_STATE, parseState, serializeState, type UrlState } from './urlState';
 

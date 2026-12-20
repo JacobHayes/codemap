@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import type { Scale, Tree, TreeNode } from '../../generated/Answer';
 import { CHAR_PX, LABEL_PX, labelCells, layout, type Scene } from './layout';
